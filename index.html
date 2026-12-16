@@ -17,6 +17,19 @@ section{padding:76px 0;border-top:1px solid rgba(255,255,255,.07)}.section-head{
 @media(max-width:800px){.links{display:none}.menu{display:block;color:var(--gold)}.hero{grid-template-columns:1fr;padding:72px 0}.visual{max-width:500px}.cards{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.contact{align-items:flex-start;flex-direction:column}}
 @media(max-width:700px){.role{grid-template-columns:1fr;gap:6px}.education{grid-template-columns:1fr}.skill-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:540px){.cards{grid-template-columns:1fr}.wrap{width:min(100% - 30px,1120px)}.hero h1{font-size:2.8rem}.grid-art{height:190px}}
+
+/* Interactive technical gallery */
+.gallery-card img{cursor:zoom-in;transition:transform .45s ease,filter .35s ease}
+.gallery-card:hover img{transform:scale(1.045);filter:brightness(1.08)}
+.gallery-card{transition:transform .3s ease,border-color .3s ease}
+.gallery-card:hover{transform:translateY(-5px);border-color:var(--line)}
+.gallery-viewer{width:min(92vw,1100px);max-width:1100px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#071426;color:var(--text);box-shadow:0 25px 90px rgba(0,0,0,.65)}
+.gallery-viewer::backdrop{background:rgba(2,8,16,.88);backdrop-filter:blur(5px)}
+.gallery-viewer img{display:block;width:100%;max-height:76vh;object-fit:contain;border-radius:9px;background:#020914}
+.gallery-viewer-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 2px 2px;color:var(--muted)}
+.gallery-viewer-close{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit}
+.gallery-viewer-close:hover{border-color:var(--gold);color:var(--gold)}
+@media(max-width:540px){.gallery-viewer{padding:10px}.gallery-viewer img{max-height:68vh}}
 </style>
 </head>
 <body>
@@ -95,6 +108,10 @@ section{padding:76px 0;border-top:1px solid rgba(255,255,255,.07)}.section-head{
 <article class="card gallery-card"><img src="plc-contactor-panel.jpg" alt="PLC and contactor control panel" loading="lazy"><div class="gallery-copy"><span class="gallery-label">Actual plant photo</span><h3>PLC & Contactor Panel</h3><p>Control-panel arrangement for industrial automation and machine operation.</p></div></article>
 <article class="card gallery-card"><img src="production-line.jpg" alt="Industrial production line" loading="lazy"><div class="gallery-copy"><span class="gallery-label">Actual plant photo</span><h3>Production Line</h3><p>Manufacturing-line view showing the industrial production environment.</p></div></article>
 </div><div class="gallery-note"><strong>Photo note:</strong> These photographs were supplied for this portfolio and represent actual plant/equipment views. Equipment details and site information are presented for professional portfolio purposes.</div></div></section>
+<dialog class="gallery-viewer" id="galleryViewer" aria-label="Expanded gallery photograph">
+  <img id="galleryViewerImage" src="" alt="">
+  <div class="gallery-viewer-bar"><span id="galleryViewerCaption">Technical gallery photograph</span><button class="gallery-viewer-close" type="button" id="galleryViewerClose" aria-label="Close enlarged photo">Close ✕</button></div>
+</dialog>
 <section id="approach"><div class="wrap"><div class="section-head"><div class="eyebrow">10 — Career journey</div><h2>Building experience across industrial electrical engineering.</h2><p>A career progression from installation and commissioning to electrical engineering, maintenance leadership, and plant-level responsibility.</p></div><div class="timeline">
 <div class="role"><time>May 2026 – Present<br>Kenitra, Morocco</time><div><h3>Electrical Engineer-in-Charge</h3><strong>Stone Paper Manufacturing Plant</strong><p>Leading electrical activities for plant setup, commissioning, production startup, and ongoing operations in PP, CaCO₃ and copolymer corrugated-sheet manufacturing.</p><ul><li>Lead electrical installation, erection, testing and commissioning from initial plant setup through production startup.</li><li>Commission extruders, granulators and utility equipment, including motor-rotation, interlock and protection checks.</li><li>Carry out pre-commissioning checks such as insulation-resistance, continuity and earthing tests, and support equipment handover after trials.</li><li>Work on transformer-fed distribution, LT panels, MCCBs and power-distribution boards; support load calculations, cable sizing and feeder planning.</li><li>Oversee cable laying, glanding, lugging and termination, and coordinate commissioning of PLC panels, motor starters and VFDs.</li><li>Manage breakdown response and preventive/corrective maintenance while coordinating electricians, technicians, OEMs and production teams.</li><li>Support extrusion-line electrical systems, including drives, motors, heater zones, temperature-control circuits, sensors and control panels.</li></ul></div></div>
 <div class="role"><time>April 2025 – April 2026<br>India</time><div><h3>Senior Electrical Engineer</h3><strong>Daffy Cosmetics Pvt. Ltd.</strong><p>Supported electrical reliability and maintenance in an automated manufacturing facility.</p><ul><li>Managed preventive maintenance of industrial motors, starters, switchgear and power-distribution equipment.</li><li>Supervised load auditing, cable and wiring load calculations, and electrical safety testing.</li><li>Troubleshot electrical, motor-control and automation faults involving equipment, control circuits, sensors, interlocks and field connections.</li><li>Inspected electrical panels, control wiring, protection devices and machine power circuits.</li><li>Worked with production and maintenance teams to identify recurring issues and implement corrective actions.</li></ul></div></div>
@@ -108,5 +125,19 @@ section{padding:76px 0;border-top:1px solid rgba(255,255,255,.07)}.section-head{
 <section id="contact"><div class="wrap"><div class="contact"><div><div class="eyebrow">11 — Contact</div><h2 style="margin:8px 0">Let's connect.</h2><p>For professional opportunities, engineering discussions, and collaboration.</p><p><a href="mailto:saif.mashqoor@gmail.com">saif.mashqoor@gmail.com</a></p></div><div class="actions" style="margin-top:0"><a class="btn primary" href="mailto:saif.mashqoor@gmail.com">Email Me ↗</a><a class="btn" href="https://www.linkedin.com/in/saif-mashqoor/" target="_blank" rel="noopener">LinkedIn Profile ↗</a><a class="btn" href="https://github.com/saifu1606" target="_blank" rel="noopener">GitHub Profile ↗</a></div></div></div></section>
 </main>
 <footer class="wrap"><span>© <span id="year"></span> Saif. Electrical Engineering & Industrial Maintenance.</span><span>Designed with a focus on clarity, safety and engineering.</span></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script>document.getElementById('year').textContent=new Date().getFullYear();
+const galleryViewer=document.getElementById('galleryViewer');
+const galleryViewerImage=document.getElementById('galleryViewerImage');
+const galleryViewerCaption=document.getElementById('galleryViewerCaption');
+document.querySelectorAll('.gallery-card img').forEach(photo=>{
+  photo.addEventListener('click',()=>{
+    galleryViewerImage.src=photo.src;
+    galleryViewerImage.alt=photo.alt;
+    galleryViewerCaption.textContent=photo.closest('.gallery-card').querySelector('h3')?.textContent||photo.alt;
+    galleryViewer.showModal();
+  });
+});
+document.getElementById('galleryViewerClose').addEventListener('click',()=>galleryViewer.close());
+galleryViewer.addEventListener('click',event=>{if(event.target===galleryViewer)galleryViewer.close();});
+</script>
 </body></html>
