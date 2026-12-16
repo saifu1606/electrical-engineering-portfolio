@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saifu1606.github.io/electrical-engineering-portfolio/sitemap.xml
